@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light" data-menu-color="dark" data-topbar-color="light">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Madurai District Chess Circle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Madurai District Chess Circle" name="description" />
+    <meta content="Ideapot" name="author" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.png">
+
+    <link href="assets/libs/morris_20260328_231151.js/morris_20260328_231151.css" rel="stylesheet" type="text/css" />
+
+    <!-- App css -->
+    <link href="assets/css/style.min_20260328_231151.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/icons.min_20260328_231151.css" rel="stylesheet" type="text/css">
+    <script src="assets/js/config_20260328_231151.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div class="layout-wrapper">
+
+        <!-- ========== Left Sidebar ========== -->
+        <div class="main-menu main-menu-overrite">
+            <!-- Brand Logo -->
+            <div class="logo-box">
+                <!-- Brand Logo Light -->
+                <a href="index.html" class="logo-light">
+                    <img src="assets/images/logo-light.png" alt="logo" class="logo-lg" width="230">
+                    <img src="assets/images/MDCA_Logo.jpg" alt="small logo" class="logo-sm" width="200">
+                </a>
+            </div>
+
+            <!--- Menu -->
+            <div data-simplebar>
+                <ul class="app-menu">
+
+                    <li class="menu-title">Menu</li>
+                    <li class="menu-item">
+                        <a href="https://maduraichesscircle.com/" target="_blank" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="bx bx-home"></i></span>
+                            <span class="menu-text"> MDCC Home </span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="index.html" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="bx bx-user-plus"></i></span>
+                            <span class="menu-text"> Register </span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="search-player.html" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="bx bx-search"></i></span>
+                            <span class="menu-text"> Search Player </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="page-content">
+            <!-- ========== Topbar Start ========== -->
+            <div class="navbar-custom">
+                <div class="topbar">
+                    <div class="topbar-menu d-flex align-items-center gap-lg-2 gap-1">
+
+                        <!-- Brand Logo -->
+                        <div class="logo-box">
+                            <!-- Brand Logo Light -->
+                            <a href="index.html" class="logo-light">
+                                <img src="assets/images/logo-light.png" alt="logo" class="logo-lg" height="60">
+                                <img src="assets/images/logo-sm.png" alt="small logo" class="logo-sm" height="60">
+                            </a>
+
+                            <!-- Brand Logo Dark -->
+                            <a href="index.html" class="logo-dark">
+                                <img src="assets/images/logo-dark.png" alt="dark logo" class="logo-lg" height="60">
+                                <img src="assets/images/logo-sm.png" alt="small logo" class="logo-sm" height="60">
+                            </a>
+                        </div>
+
+                        <!-- Sidebar Menu Toggle Button -->
+                        <button class="button-toggle-menu">
+                            <i class="mdi mdi-menu"></i>
+                        </button>
+                    </div>
+
+                    <ul class="topbar-menu d-flex align-items-center gap-4">
+
+                        <li class="d-none d-md-inline-block">
+                            <a class="nav-link" href="" data-bs-toggle="fullscreen">
+                                <i class="mdi mdi-fullscreen font-size-24"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- ========== Topbar End ========== -->
+            <div id="loadingSpinner" class="loading-screen justify-content-center align-items-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+            <div class="px-3">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    <div class="py-3 py-lg-4">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <h4 class="page-title mb-0">New Registration</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <form class="register-validation">
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4 position-relative">
+                                                <label for="first_name" class="form-label">First Name (Capital Letters Only)*</label>
+                                                <input type="text" placeholder="First Name" class="form-control" id="first_name" name="first_name" oninput="this.value = this.value.toUpperCase()">
+                                            </div>
+
+                                            <div class="mb-2 col-md-4">
+                                                <label for="inputCity" class="form-label">Middle Name</label>
+                                                <input type="text" name="middle_name" placeholder="Middle Name" class="form-control" id="middle_name">
+                                            </div>
+                                            
+                                            <div class="mb-2 col-md-4">
+                                                <label for="last_name" class="form-label">Last Name (Capital Letters Only)*</label>
+                                                <input type="text" id="last_name" name="last_name" placeholder="Last Name" class="form-control" oninput="this.value = this.value.toUpperCase()">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4">
+                                                <label for="title" class="form-label">Title (if any) (Optional)</label>
+                                                <input type="text" id="title" name="title" placeholder="Title" class="form-control">
+                                            </div>
+
+                                            <div class="mb-2 col-md-4">
+                                                <label for="email" class="form-label">Email *</label>
+                                                <input type="text" id="email" name="email" placeholder="Email" class="form-control" id="inputCity">
+                                            </div>
+                                            
+                                            <div class="mb-2 col-md-4">
+                                                <label for="mobilenumber" class="form-label">Mobile Number *</label>
+                                                <input type="text" name="mobilenumber" placeholder="Mobile Number" class="form-control" id="mobilenumber">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4">
+                                                <label for="parent_name" class="form-label">Son/Daugher of *</label>
+                                                <input type="text" name="parent_name" placeholder="Father/Mother or Parent Name" class="form-control" id="parent_name">
+                                            </div>
+
+                                            <div class="mb-2 col-md-4">
+                                                <label for="relationship" class="form-label">Relationship *</label>
+                                                <select id="relationship" name="relationship" class="form-select">
+                                                    <option value="">- - Select Relationship - -</option>
+                                                    <option value="Father">Father</option>
+                                                    <option value="Mother">Mother</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="mb-2 col-md-4">
+                                                <label for="mother_tounge" class="form-label">Mother Tounge *</label>
+                                                <input type="text" id="mother_tounge" name="mother_tounge" placeholder="eg. Tamil, English or ..." class="form-control" >
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4">
+                                                <label for="gender" class="form-label">Gender *</label>
+                                                <select id="gender" name="gender" class="form-select">
+                                                    <option value="">- - Select Gender - -</option>
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-2 col-md-4">
+                                                <label for="date" class="form-label">Date of Birth *</label>
+                                                <input class="form-control" type="date" name="dob" id="dob">
+                                            </div>
+                                            
+                                            <div class="mb-2 col-md-4">
+                                                <label for="address" class="form-label">Address *</label>
+                                                <input type="text" name="address" id="address" placeholder="Address" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4">
+                                                <label for="state" class="form-label">State *</label>
+                                                <input type="text" value="Tamil Nadu" name="state" id="state" readonly class="form-control" placeholder="State">
+                                            </div>
+                                            <div class="mb-2 col-md-4">
+                                                <label for="district" class="form-label">District *</label>
+                                                <input type="text" value="Madurai" name="district" id="district" readonly class="form-control" placeholder="District">
+                                            </div>
+                                            <div class="mb-2 col-md-4">
+                                                <label for="taluk" class="form-label">Taluk *</label>
+                                                <select id="taluk" name="taluk" class="form-select">
+                                                    <option value="">-- Select Taluk --</option>
+                                                    <option value="Madurai North Taluk">Madurai North Taluk</option>
+                                                    <option value="Madurai South Taluk">Madurai South Taluk</option>
+                                                    <option value="Madurai East Taluk">Madurai East Taluk</option>
+                                                    <option value="Madurai West Taluk">Madurai West Taluk</option>
+                                                    <option value="Usilampatti Taluk">Usilampatti Taluk</option>
+                                                    <option value="Kallikudi Taluk">Kallikudi Taluk</option>
+                                                    <option value="Thirumangalam Taluk">Thirumangalam Taluk</option>
+                                                    <option value="Thiruparankundram Taluk">Thiruparankundram Taluk</option>
+                                                    <option value="Vadipatti Taluk">Vadipatti Taluk</option>
+                                                    <option value="Melur Taluk">Melur Taluk</option>
+                                                    <option value="Peraiyur Taluk">Peraiyur Taluk</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4">
+                                                <label for="inputZip" class="form-label">Pincode *</label>
+                                                <input type="text" id="pincode" name="pincode" placeholder="Pincode" class="form-control">
+                                            </div>
+                                            <div class="mb-2 col-md-4">
+                                                <label for="inputState" class="form-label">FIDE ID</label>
+                                                <input type="text" name="fide_id" placeholder="FIDE ID" class="form-control" id="fide_id">
+                                            </div>
+
+                                            <div class="mb-2 col-md-4">
+                                                <label for="inputCity" class="form-label">AICF ID</label>
+                                                <input type="text" name="aicp_id" placeholder="AICF ID" class="form-control" id="aicp_id">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4">
+                                                <label for="inputCity" class="form-label">TNSCA ID</label>
+                                                <input type="text" name="tnsca_id" placeholder="TNSCA ID" class="form-control" id="tnsca_id">
+                                            </div>
+                                            
+                                            <div class="mb-2  col-md-4">
+                                                <label for="player_type" class="form-label">Registration Type *</label>
+                                                <select id="player_type" name="player_type" class="form-select">
+                                                    <option value="">-- Select Registration Type --</option>
+                                                    <option value="1">Player</option>
+                                                    <option value="2">Arbiter</option>
+                                                    <option value="3">Coach</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-2 col-md-4">
+                                                <label for="inputZip" class="col-md-12 form-label">Date of Birth Registration (will be in Birth Certificate)</label>
+                                                <input class="form-control" type="date" name="dob_registration" id="dob_registration">
+                                            </div>
+                                            
+                                        </div>
+                                        <div class="row">
+                                            <div class="mb-2 col-md-4">
+                                                
+                                                <div class="col-md-10">
+                                                    <label class="col-md-10 col-form-label" for="photo">Passport Size Photo * (jpg, png images only. Maximum size 1000 KB)</label>
+                                                    <input type="file" name="photo" class="form-control" id="photo">
+                                                </div>
+                                            </div>
+                                           
+
+                                            <div class="mb-2 col-md-4">
+                                                
+                                            <div class="col-md-10">
+                                                <label class="col-md-10 col-form-label" for="birth_certificate">Birth Certificate * (pdf, jpg, png images only. Maximum size 1000 KB)</label>
+                                                <input type="file" name="birth_certificate" class="form-control" id="birth_certificate">
+                                            </div>
+                                        </div></div>
+                                        <button  class="btn btn-primary">Submit</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end col -->
+
+                    
+                        <!-- end col -->
+                    </div>
+
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+             <!-- Success Alert Modal -->
+            <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content modal-filled bg-success">
+                        <div class="modal-body p-4">
+                            <div class="text-center">
+                                <i class="bx bx-check-double h1 text-white"></i>
+                                <h4 class="mt-2 text-white">Well Done!</h4>
+                                <p class="mt-3 text-white">The registration is Successful</p>
+                                <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">Ok</button>
+                            </div>
+                        </div>
+                    </div><!-- /.modal-content -->
+                </div><!-- /.modal-dialog -->
+            </div><!-- /.modal -->
+
+            <div id="danger-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content modal-filled bg-danger">
+                        <div class="modal-body p-4">
+                            <div class="text-center">
+                                <i class="bx bx-aperture h1 text-white"></i>
+                                <h4 class="mt-2 text-white">Alert</h4>
+                                <p class="mt-3 text-white error-message-backend"></p>
+                                <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">Continue</button>
+                            </div>
+                        </div>
+                    </div><!-- /.modal-content -->
+                </div><!-- /.modal-dialog -->
+            </div><!-- /.modal -->
+            <div class="modal fade" id="declarationModal" tabindex="-1" aria-labelledby="declarationModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-bold" id="declarationModalLabel">DECLARATION</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>1. I, <span id="declaration-name"></span> born on <span id="declaration-dob"></span> <span id="declaration-relationship"> S/o / D/o</span> 
+                                <span id="declaration-parent"></span> declare that the particulars given above are true to the best of my knowledge and belief.</p>
+            
+                            <p>2. I also declare that I shall abide by the rules and regulations and decisions of the MDCC/TNSCA & AICF framed from time to time, as the case may be, and cooperate with the officials while participating in tournaments/championships.</p>
+                        </div>
+                        <div class="modal-footer d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" id="accept-btn" class="btn btn-primary">Accept & Pay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer Start -->
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div><script>document.write(new Date().getFullYear())</script> © Ideapot</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-none d-md-flex gap-4 align-item-center justify-content-md-end">
+                                <p class="mb-0">Design & Develop by <a href="https://www.theideapot.com" target="_blank">The Ideapot</a> </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- end Footer -->
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    <style type="text/css>">
+        .loading-screen {
+            display: none;
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(255, 255, 255, 0.8); 
+            z-index: 9999;
+        }
+        
+    </style>
+    <!-- App js -->
+    <script src="assets/js/vendor.min_20260328_231151.js"></script>
+    <script src="assets/js/app_20260328_231151.js"></script>
+    <script src="assets/js/jquery.validate.min_20260328_231151.js"></script>
+    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="assets/js/pages/form-validation_20260328_231151.js"></script>
+</body>
+
+</html>

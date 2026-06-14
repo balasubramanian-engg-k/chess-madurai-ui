@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light" data-menu-color="dark" data-topbar-color="light">
+
+    <head>
+        <meta charset="utf-8" />
+        <title>Madurai District Chess Circle</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta content="Madurai District Chess Circle" name="description" />
+        <meta content="Ideapot" name="author" />
+
+        <!-- App favicon -->
+        <link rel="shortcut icon" href="assets/images/favicon.png">
+
+        <!-- third party css -->
+        <link href="assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min_20260328_231151.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min_20260328_231151.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/datatables.net-buttons-bs5/css/buttons.bootstrap5.min_20260328_231151.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/datatables.net-select-bs5/css//select.bootstrap5.min_20260328_231151.css" rel="stylesheet" type="text/css" />
+        <!-- third party css end -->
+
+		<!-- App css -->
+		<link href="assets/css/style.min_20260328_231151.css" rel="stylesheet" type="text/css">
+		<link href="assets/css/icons.min_20260328_231151.css" rel="stylesheet" type="text/css">
+		<script src="assets/js/config_20260328_231151.js"></script>
+        
+    </head>
+
+    <body>
+
+        <!-- Begin page -->
+        <div class="layout-wrapper">
+
+            <!-- ========== Left Sidebar ========== -->
+            <div class="main-menu main-menu-overrite">
+                <!-- Brand Logo -->
+                <div class="logo-box">
+                    <!-- Brand Logo Light -->
+                    <a href="index.html" class="logo-light">
+                        <img src="assets/images/logo-light.png" alt="logo" class="logo-lg" width="230">
+                        <img src="assets/images/MDCA_Logo.jpg" alt="small logo" class="logo-sm" width="200">
+                    </a>
+                </div>
+
+                <!--- Menu -->
+                <div data-simplebar>
+                    <ul class="app-menu">
+
+                        <li class="menu-title">Menu</li>
+                        <li class="menu-item">
+                            <a href="https://maduraichesscircle.com/" target="_blank" class="menu-link waves-effect">
+                                <span class="menu-icon"><i class="bx bx-home"></i></span>
+                                <span class="menu-text"> MDCC Home </span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="index.html" class="menu-link waves-effect">
+                                <span class="menu-icon"><i class="bx bx-user-plus"></i></span>
+                                <span class="menu-text"> Register </span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="search-player.html" class="menu-link waves-effect">
+                                <span class="menu-icon"><i class="bx bx-search"></i></span>
+                                <span class="menu-text"> Search Player </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            
+
+            <!-- Start Page Content here -->
+            <div class="page-content">
+
+                <!-- ========== Topbar Start ========== -->
+                <div class="navbar-custom">
+                    <div class="topbar">
+                        <div class="topbar-menu d-flex align-items-center gap-lg-2 gap-1">
+
+                            <!-- Brand Logo -->
+                            <div class="logo-box">
+                                <!-- Brand Logo Light -->
+                                <a href="index.html" class="logo-light">
+                                    <img src="assets/images/logo-light.png" alt="logo" class="logo-lg" height="60">
+                                    <img src="assets/images/logo-sm.png" alt="small logo" class="logo-sm" height="60">
+                                </a>
+
+                                <!-- Brand Logo Dark -->
+                                <a href="index.html" class="logo-dark">
+                                    <img src="assets/images/logo-dark.png" alt="dark logo" class="logo-lg" height="60">
+                                    <img src="assets/images/logo-sm.png" alt="small logo" class="logo-sm" height="60">
+                                </a>
+                            </div>
+
+                            <!-- Sidebar Menu Toggle Button -->
+                            <button class="button-toggle-menu">
+                                <i class="mdi mdi-menu"></i>
+                            </button>
+                        </div>
+
+                        <ul class="topbar-menu d-flex align-items-center gap-4">
+
+                            <li class="d-none d-md-inline-block">
+                                <a class="nav-link" href="" data-bs-toggle="fullscreen">
+                                    <i class="mdi mdi-fullscreen font-size-24"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- ========== Topbar End ========== -->
+                <div id="loadingSpinner" class="loading-screen justify-content-center align-items-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <div class="px-3">
+
+                    <!-- Start Content-->
+                    <div class="container-fluid">
+                        <div class="py-3 py-lg-4">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <h4 class="page-title mb-0">Search Players</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="container">
+                                            <div class="card">
+                                                <div class="row g-2">
+                                                    <!-- Dropdown -->
+                                                    <div class="col-md-3">
+                                                        <select class="form-select" id="talukFilter">
+                                                            <option value="">-- Select Taluk --</option>
+                                                            <option value="Madurai North Taluk">Madurai North Taluk</option>
+                                                            <option value="Madurai South Taluk">Madurai South Taluk</option>
+                                                            <option value="Madurai East Taluk">Madurai East Taluk</option>
+                                                            <option value="Madurai West Taluk">Madurai West Taluk</option>
+                                                            <option value="Usilampatti Taluk">Usilampatti Taluk</option>
+                                                            <option value="Kallikudi Taluk">Kallikudi Taluk</option>
+                                                            <option value="Thirumangalam Taluk">Thirumangalam Taluk</option>
+                                                            <option value="Thiruparankundram Taluk">Thiruparankundram Taluk</option>
+                                                            <option value="Vadipatti Taluk">Vadipatti Taluk</option>
+                                                            <option value="Melur Taluk">Melur Taluk</option>
+                                                            <option value="Peraiyur Taluk">Peraiyur Taluk</option>
+                                                        </select>
+                                                    </div>
+                                        
+                                                    <!-- Search Input -->
+                                                    <div class="col-md-6">
+                                                        <input type="text" id="search_box" class="form-control" placeholder="Search by Firstname or Lastname, AICF ID, FIDE ID, MDCC ID">
+                                                    </div>
+                                        
+                                                    <!-- Search Button -->
+                                                    <div class="col-md-3">
+                                                        <button id="filterBtn" class="btn btn-primary w-100">Search</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <table id="search-users" class="table table-striped dt-responsive nowrap w-100">
+                                            <thead>
+                                                <tr class="odd">
+                                                    <th>MDCC ID</th>
+                                                    <th>Type</th>
+                                                    <th>First Name</th>
+                                                    <th>Last Name</th>
+                                                    <th>Taluk</th>
+                                                    <th>Gender</th>
+                                                    <th>Status</th>
+                                                    <th>Id Card</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                        
+                                        
+                                            <tbody>
+                                               
+                                            </tbody>
+                                        </table>
+
+                                    </div> <!-- end card body-->
+                                </div> <!-- end card -->
+                            </div><!-- end col-->
+                        </div>
+                        <!-- end row-->
+
+                    </div> <!-- container -->
+
+                </div> <!-- content -->
+                <!-- Registration Details Modal -->
+                   <!-- Registration Details Modal -->
+                    <div class="modal fade" id="registrationModal" tabindex="-1" aria-labelledby="registrationModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="registrationModalLabel">Registration Details</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <!-- Column 1 -->
+                                        <div class="col-md-6">
+                                            <p><i class="fas fa-user"></i><strong>Name:</strong> <span id="modal_full_name"></span></p>
+                                            <p><i class="fas fa-phone"></i><strong>Mobile Number:</strong> <span id="modal_mobilenumber"></span></p>
+                                            <p><i class="fas fa-user-friends"></i><strong>Relationship:</strong> <span id="modal_relationship"></span></p>
+                                            <p><i class="fas fa-venus-mars"></i><strong>Gender:</strong> <span id="modal_gender"></span></p>
+                                            <p><i class="fas fa-map-marker-alt"></i><strong>Address:</strong> <span id="modal_address"></span></p>
+                                            <p><i class="fas fa-id-badge"></i><strong>Registration Type:</strong> <span id="modal_registration_type"></span></p>
+                                            <p><i class="fas fa-id-card"></i><strong>AICF ID:</strong> <span id="modal_aicf_id"></span></p>
+                                            <p><i class="fas fa-id-card"></i><strong>TNSCA ID:</strong> <span id="modal_tnsca_id"></span></p>
+                                        </div>
+                    
+                                        <!-- Column 2 -->
+                                        <div class="col-md-6">
+                                            <p><i class="fas fa-envelope"></i><strong>Email:</strong> <span id="modal_email"></span></p>
+                                            <p><i class="fas fa-user-tie"></i><strong>Son/Daughter of:</strong> <span id="modal_relation"></span></p>
+                                            <p><i class="fas fa-language"></i><strong>Mother Tongue:</strong> <span id="modal_mothertounge"></span></p>
+                                            <p><i class="fas fa-calendar"></i><strong>Date of Birth:</strong> <span id="modal_dob"></span></p>
+                                            <p><i class="fas fa-map-marked-alt"></i><strong>Location:</strong> <span id="modal_district"></span></p>
+                                            <p><i class="fas fa-chess"></i><strong>FIDE ID:</strong> <span id="modal_fide_id"></span></p>
+                                            <p><i class="fas fa-id-card-alt"></i><strong>MDCC ID:</strong> <span id="modal_mdcc_id"></span></p>
+                                            <p><i class="fas fa-map-marked-alt"></i><strong>Taluk:</strong> <span id="modal_taluk_id"></span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Activation payment (Razorpay opens after order is created) -->
+                    <div class="modal fade" id="activatePaymentModal" tabindex="-1" aria-labelledby="activatePaymentModalLabel" aria-hidden="true" data-bs-backdrop="static">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="activatePaymentModalLabel">Activate membership</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="activatePaymentModalClose"></button>
+                                </div>
+                                <div class="modal-body" id="activatePaymentModalBody">
+                                    <div class="text-center py-3">
+                                        <div class="spinner-border text-primary" role="status"></div>
+                                        <p class="mt-2 mb-0 text-muted">Preparing secure payment…</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="idCardModal" tabindex="-1" aria-labelledby="idCardModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content p-1">
+                                <div class="modal-body">
+                                    <!-- ID Card Content -->
+                                    <div id="idCard" class="id-card text-center p-3">
+                                        <img style="width: 200px;" src="assets/images/logo-dark.png" alt="Logo" class="id-logo">
+                                        <p class="small">(affiliated to Tamil Nadu State Chess Association)</p>
+                                        <p class="small">TN Regn. no.48/1960</p>
+                                        <hr>
+                    
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <img style="width: 100px;" src="" alt="Player Photo" class="id-photo">
+                                            </div>
+                                            <div class="col-md-8 text-start">
+                                                <p><strong>Name:</strong> <span id="id-card-name"></span></p>
+                                                <p><strong>District:</strong> <span id="id-card-district"></span></p>
+                                                <p><strong>Registration Type:</strong> <span id="id-card-reg-type"></span></p>
+                                                <p><strong>Year of Birth:</strong> <span id="id-year-birth"></span></p>
+                                            </div>
+                                        </div>
+                    
+                                        <p class="mt-2 fw-bold">MDCC ID : <span id="id-mdcc-id"></span></p>
+                                        <div class="text-end">
+                                            <p class="small"><img style="width: 100px;" src="assets/images/sign.png" alt="Signature"></p>
+                                            <p class="signature">P. Uma Maheswaran</p>
+                                            <p class="small">General Secretary, MDCC</p>
+                                        </div>
+                                    </div>
+                    
+                                    <!-- Modal Footer -->
+                                    <div class="d-flex justify-content-between mt-3">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="button" class="btn btn-primary" id="downloadBtn">Download</button>
+                                        <button type="button" class="btn btn-warning" id="printBtn">Print</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <!-- Footer Start -->
+                <footer class="footer">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div><script>document.write(new Date().getFullYear())</script> © Ideapot</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-none d-md-flex gap-4 align-item-center justify-content-md-end">
+                                    <p class="mb-0">Design & Develop by <a href="https://www.theideapot.com" target="_blank">The Ideapot</a> </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+                <!-- end Footer -->
+
+            </div>
+            <!-- End Page content -->
+
+
+        </div>
+        <!-- END wrapper -->
+        
+        <!-- App js -->
+        <script src="assets/js/vendor.min_20260328_231151.js"></script>
+        <script src="assets/js/app_20260328_231151.js"></script>
+        <script src="assets/js/jquery.validate.min_20260328_231151.js"></script>
+
+        <!-- third party js -->
+        <script src="assets/libs/datatables.net/js/jquery.dataTables.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-buttons/js/dataTables.buttons.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-buttons-bs5/js/buttons.bootstrap5.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-buttons/js/buttons.html5.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-buttons/js/buttons.flash.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-buttons/js/buttons.print.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-keytable/js/dataTables.keyTable.min_20260328_231151.js"></script>
+        <script src="assets/libs/datatables.net-select/js/dataTables.select.min_20260328_231151.js"></script>
+        <script src="assets/libs/pdfmake/build/pdfmake.min_20260328_231151.js"></script>
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+        <!-- third party js ends -->
+
+        <!-- Datatables js -->
+        <script src="assets/js/pages/datatables_20260328_231151.js"></script>
+        <style>
+            /* Custom Modal Styling */
+            .modal-content {
+                /* border-radius: 10px; */
+                /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); */
+            }
+        
+            .modal-body {
+                /* padding: 20px; */
+                /* background-color: #f8f9fa; */
+            }
+        
+            .modal-body p {
+                font-size: 16px;
+                margin-bottom: 3px;
+            }
+        
+            .modal-body strong {
+                color: #333;
+                font-weight: 600;
+            }
+        
+            .modal-body span {
+                font-weight: 500;
+                color: #555;
+            }
+        
+            .modal-body .row {
+                /* padding: 15px; */
+                /* background: white; */
+                /* border-radius: 8px; */
+                /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); */
+            }
+        
+            .modal-body .col-md-6 {
+                padding: 10px;
+            }
+        
+            .modal-body i {
+                color: #007bff;
+                margin-right: 8px;
+            }
+        
+            .btn-close {
+                filter: invert(1);
+            }
+
+            .id-card {
+                border: 2px solid #333;
+                border-radius: 10px;
+                padding: 15px;
+                background: #fff;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                margin: auto;
+            }
+
+            .id-logo {
+                width: 60px;
+            }
+
+            .id-photo {
+                width: 100px;
+                height: 100px;
+                object-fit: cover;
+                border-radius: 5px;
+                border: 2px solid #333;
+            }
+
+            .signature {
+                font-family: cursive;
+                font-size: 1.2rem;
+            }
+
+            /* Hide Print Buttons when Printing */
+            @media print {
+                .btn {
+                    display: none;
+                }
+                .modal-content {
+                    border: none;
+                    box-shadow: none;
+                }
+            }
+        </style>
+        
+    </body>
+</html>
